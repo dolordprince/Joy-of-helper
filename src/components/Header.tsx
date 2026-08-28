@@ -62,8 +62,8 @@ export const Header: React.FC<HeaderProps> = ({
             <Sparkles className="w-4 h-4" />
           </div>
           <div className="hidden sm:block">
-            <span className="text-xs font-bold text-slate-200 tracking-wider">TRAVELER</span>
-            <span className="text-xs font-bold text-cyan-400">_</span>
+            <span className="text-xs font-bold text-slate-200 tracking-wider">TRAVELER_</span>
+            <span className="text-xs font-bold text-cyan-400">DEV</span>
           </div>
         </div>
 

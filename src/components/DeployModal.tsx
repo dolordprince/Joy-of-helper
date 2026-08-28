@@ -35,7 +35,7 @@ export const DeployModal: React.FC<DeployModalProps> = ({
   const [vercelToken, setVercelToken] = useState('');
   const [cfApiToken, setCfApiToken] = useState('');
   const [cfAccountId, setCfAccountId] = useState('');
-  const [customProjectName, setCustomProjectName] = useState(projectName || 'traveler-app');
+  const [customProjectName, setCustomProjectName] = useState(projectName || 'traveler-dev-app');
   
   const [deployState, setDeployState] = useState<DeploymentState>({
     provider: 'vercel',

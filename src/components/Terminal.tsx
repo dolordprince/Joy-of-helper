@@ -18,7 +18,7 @@ export const Terminal: React.FC<TerminalProps> = ({
   const [history, setHistory] = useState<Array<{ command?: string; output: string; type?: 'info' | 'error' | 'success' }>>([
     {
       output: `╔═══════════════════════════════════════════════════════════════╗
-║                   TRAVELER_ STUDIO TERMINAL v1.0.0            ║
+║                 TRAVELER_DEV STUDIO TERMINAL v1.0.0           ║
 ║         Sandboxed WebContainer & In-Browser Build System      ║
 ╚═══════════════════════════════════════════════════════════════╝
 Type 'help' to see available commands or 'npm run build' to test production compile.`,
@@ -98,7 +98,7 @@ Type 'help' to see available commands or 'npm run build' to test production comp
 
       case 'npm':
         if (args.join(' ') === 'run build') {
-          output = `> traveler-studio@1.0.0 build
+          output = `> traveler-dev-studio@1.0.0 build
 > vite build && esbuild server.ts --bundle --platform=node
 
 vite v6.2.3 building for production...
@@ -113,14 +113,14 @@ dist/assets/index-D783kd.js     142.10 kB │ gzip: 44.80 kB
           type = 'success';
           if (onTriggerCompile) onTriggerCompile();
         } else if (args.join(' ') === 'run dev') {
-          output = `> traveler-studio@1.0.0 dev
+          output = `> traveler-dev-studio@1.0.0 dev
 > tsx server.ts
 
-[Traveler_ Studio] Server running on http://0.0.0.0:3000
+[TRAVELER_DEV Studio] Server running on http://0.0.0.0:3000
 [Vite] Dev middleware active with client sandbox support.`;
           type = 'success';
         } else if (args.join(' ') === 'run lint') {
-          output = `> traveler-studio@1.0.0 lint\n> tsc --noEmit\n\n✨ 0 errors found. TypeScript validation clean.`;
+          output = `> traveler-dev-studio@1.0.0 lint\n> tsc --noEmit\n\n✨ 0 errors found. TypeScript validation clean.`;
           type = 'success';
         } else {
           output = `npm: command '${args.join(' ')}' not recognized. Try 'npm run build' or 'npm run dev'.`;
@@ -192,7 +192,7 @@ PWA: Enabled (manifest.json + Service Worker Ready)`;
       <div className="h-10 px-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between shrink-0 select-none">
         <div className="flex items-center gap-2 text-slate-300">
           <TerminalIcon className="w-4 h-4 text-cyan-400" />
-          <span className="font-semibold text-xs">Traveler_ Studio Shell</span>
+          <span className="font-semibold text-xs">TRAVELER_DEV Shell</span>
           <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">bash</span>
         </div>
 
@@ -231,7 +231,7 @@ PWA: Enabled (manifest.json + Service Worker Ready)`;
           <div key={idx} className="space-y-1">
             {item.command && (
               <div className="flex items-center gap-2 text-cyan-400 font-semibold">
-                <span className="text-slate-500">guest@traveler:~$</span>
+                <span className="text-slate-500">guest@traveler-dev:~$</span>
                 <span>{item.command}</span>
               </div>
             )}
@@ -247,7 +247,7 @@ PWA: Enabled (manifest.json + Service Worker Ready)`;
 
         {/* Input line */}
         <div className="flex items-center gap-2 text-slate-200 pt-1">
-          <span className="text-slate-500 shrink-0">guest@traveler:~$</span>
+          <span className="text-slate-500 shrink-0">guest@traveler-dev:~$</span>
           <input
             type="text"
             autoFocus

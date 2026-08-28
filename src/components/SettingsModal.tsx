@@ -145,7 +145,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <div>
               <h4 className="text-xs font-bold text-white">Progressive Web App (PWA)</h4>
               <p className="text-[11px] text-slate-400 mt-0.5">
-                Traveler_ Studio is PWA-compliant with offline manifest caching, standalone launcher, and responsive touch controls.
+                TRAVELER_DEV Studio is PWA-compliant with offline manifest caching, standalone launcher, and responsive touch controls.
               </p>
             </div>
           </div>

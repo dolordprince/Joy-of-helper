@@ -1,11 +1,11 @@
 /**
- * Dolor3v Studio - Sandbox Preview Compiler Verification
+ * TRAVELER_DEV Studio - Sandbox Preview Compiler Verification
  * Validates the in-browser compilation pipeline, Babel standalone transform, and ES module bundler.
  */
 
 import * as Babel from '@babel/standalone';
 
-console.log('🔍 [Dolor3v Studio] Verifying Preview Compiler & Sandbox Bundler...');
+console.log('🔍 [TRAVELER_DEV Studio] Verifying Preview Compiler & Sandbox Bundler...');
 
 // Test 1: Babel standalone transpilation of TypeScript + React JSX
 try {
@@ -18,7 +18,11 @@ try {
   `;
 
   const transformed = Babel.transform(sampleJSX, {
-    presets: ['react', 'typescript'],
+    presets: [
+      ['react', { runtime: 'classic' }],
+      'typescript',
+      ['env', { modules: 'commonjs' }],
+    ],
     filename: 'test.tsx',
   });
 
@@ -26,7 +30,7 @@ try {
     throw new Error('Babel transform returned empty output.');
   }
 
-  console.log('✅ Test 1 Passed: Babel standalone TypeScript + JSX transpilation verified.');
+  console.log('✅ Test 1 Passed: Babel standalone TypeScript + JSX + CommonJS transpilation verified.');
 } catch (err) {
   console.error('❌ Test 1 Failed: Babel transform error:', err);
   process.exit(1);
@@ -51,5 +55,5 @@ try {
   process.exit(1);
 }
 
-console.log('🎉 [Dolor3v Studio] All Preview Compiler checks passed successfully!');
+console.log('🎉 [TRAVELER_DEV Studio] All Preview Compiler checks passed successfully!');
 process.exit(0);

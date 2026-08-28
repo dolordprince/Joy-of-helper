@@ -18,14 +18,14 @@ import { Terminal } from './components/Terminal.tsx';
 import { DeployModal } from './components/DeployModal.tsx';
 import { SettingsModal } from './components/SettingsModal.tsx';
 
-const STORAGE_KEY = 'traveler_studio_workspace_v1';
-const SETTINGS_KEY = 'traveler_studio_settings_v1';
+const STORAGE_KEY = 'traveler_dev_workspace_v1';
+const SETTINGS_KEY = 'traveler_dev_settings_v1';
 
 export default function App() {
-  const [projectName, setProjectName] = useState<string>('traveler-app');
+  const [projectName, setProjectName] = useState<string>('traveler-dev-app');
   const [files, setFiles] = useState<ProjectFile[]>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dolor3v_studio_workspace_v1');
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('traveler_studio_workspace_v1') || localStorage.getItem('dolor3v_studio_workspace_v1');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -182,7 +182,7 @@ export default function App() {
       const url = URL.createObjectURL(content);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${projectName || 'traveler-project'}.zip`;
+      a.download = `${projectName || 'traveler-dev-project'}.zip`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

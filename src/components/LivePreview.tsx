@@ -58,7 +58,7 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
       if (!event.data || typeof event.data !== 'object') return;
-      if (event.data.source === 'dolor3v-preview') {
+      if (event.data.source === 'traveler-preview' || event.data.source === 'dolor3v-preview') {
         const msg: ConsoleMessage = {
           id: Math.random().toString(36).substring(2, 9),
           type: event.data.type || 'log',
@@ -85,14 +85,13 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
       setIsBuilding(true);
 
       const entryFile = files.find(f => f.name === 'src/App.tsx' || f.name === 'src/main.tsx' || f.name === 'src/index.tsx' || f.isEntry) || files.find(f => f.name.endsWith('.tsx') || f.name.endsWith('.jsx'));
-      const indexHtmlFile = files.find(f => f.name === 'index.html' || f.name === 'public/index.html');
       const cssFiles = files.filter(f => f.name.endsWith('.css'));
 
       if (!entryFile) {
         throw new Error('No entry component found (e.g. src/App.tsx). Please create an entry file.');
       }
 
-      // Collect all local modules and transpile them
+      // Collect all local modules and transpile them using Babel standalone with CommonJS module transform
       const transpiledModules: Record<string, string> = {};
 
       for (const file of files) {
@@ -100,8 +99,9 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
           try {
             const transformed = Babel.transform(file.content, {
               presets: [
-                ['react', { runtime: 'automatic' }],
+                ['react', { runtime: 'classic' }],
                 'typescript',
+                ['env', { modules: 'commonjs' }],
               ],
               filename: file.name,
             });
@@ -116,8 +116,7 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
       // Extract raw css contents
       const combinedCss = cssFiles.map(c => c.content).join('\n');
 
-      // Create inline bundle script
-      // We create a virtual module registry and loader for relative imports
+      // Create virtual CommonJS module bundle registry
       const virtualBundleCode = `
         const __modules__ = {};
         const __moduleCache__ = {};
@@ -127,11 +126,21 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
         }
 
         function __require__(name, fromFile = '') {
-          // Normalize paths
+          // 1. Resolve known global / external packages
+          if (name === 'react' || name === 'React') return window.React;
+          if (name === 'react/jsx-runtime') return window.ReactJsxRuntime || window.React;
+          if (name === 'react-dom' || name === 'ReactDOM') return window.ReactDOM;
+          if (name === 'react-dom/client') return window.ReactDOMClient || { createRoot: (el) => window.ReactDOM.createRoot(el) };
+          if (name === 'lucide-react') return window.LucideIcons;
+          if (name === 'canvas-confetti') return window.confetti;
+          if (name === 'clsx') return window.clsx || ((...args) => args.filter(Boolean).join(' '));
+          if (name === 'tailwind-merge') return window.tailwindMerge || { twMerge: (...args) => args.filter(Boolean).join(' ') };
+          if (name === 'motion/react' || name === 'framer-motion') return window.FramerMotion || {};
+
+          // 2. Relative resolution for internal project workspace files
           let resolved = name;
           if (name.startsWith('.')) {
-            // Relative resolve
-            const dir = fromFile.substring(0, fromFile.lastIndexOf('/'));
+            const dir = fromFile.includes('/') ? fromFile.substring(0, fromFile.lastIndexOf('/')) : '';
             const parts = (dir ? dir + '/' + name : name).split('/');
             const cleanParts = [];
             for (const p of parts) {
@@ -142,7 +151,7 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
             resolved = cleanParts.join('/');
           }
 
-          // Try exact match or extensions
+          // Try exact match or common extensions
           const candidates = [
             resolved,
             resolved + '.tsx',
@@ -156,6 +165,8 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
             'src/' + resolved,
             'src/' + resolved + '.tsx',
             'src/' + resolved + '.ts',
+            'src/' + resolved + '.jsx',
+            'src/' + resolved + '.js',
           ];
 
           for (const cand of candidates) {
@@ -169,10 +180,11 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
             }
           }
 
-          throw new Error('Cannot resolve local module: ' + name + ' from ' + fromFile);
+          console.warn('[TRAVELER_DEV Sandbox] Could not resolve module:', name, 'from', fromFile);
+          return {};
         }
 
-        // Register each file
+        // Register each workspace file
         ${Object.entries(transpiledModules).map(([filename, code]) => `
           __defineModule__(${JSON.stringify(filename)}, function(exports, require, module) {
             try {
@@ -192,7 +204,7 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
         <head>
           <meta charset="UTF-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-          <title>Preview Sandbox</title>
+          <title>TRAVELER_DEV Preview Sandbox</title>
           
           <!-- Tailwind CSS CDN -->
           <script src="https://cdn.tailwindcss.com"></script>
@@ -209,26 +221,6 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
                 }
               }
             }
-          </script>
-
-          <!-- React & Packages Import Map via esm.sh -->
-          <script type="importmap">
-          {
-            "imports": {
-              "react": "https://esm.sh/react@19.0.0?dev",
-              "react/": "https://esm.sh/react@19.0.0/",
-              "react/jsx-runtime": "https://esm.sh/react@19.0.0/jsx-runtime?dev",
-              "react-dom": "https://esm.sh/react-dom@19.0.0?dev",
-              "react-dom/": "https://esm.sh/react-dom@19.0.0/",
-              "react-dom/client": "https://esm.sh/react-dom@19.0.0/client?dev",
-              "lucide-react": "https://esm.sh/lucide-react@0.475.0",
-              "clsx": "https://esm.sh/clsx@2.1.1",
-              "tailwind-merge": "https://esm.sh/tailwind-merge@2.6.0",
-              "canvas-confetti": "https://esm.sh/canvas-confetti@1.9.4",
-              "motion/react": "https://esm.sh/motion@12.4.7/react",
-              "framer-motion": "https://esm.sh/framer-motion@12.4.7"
-            }
-          }
           </script>
 
           <style>
@@ -273,7 +265,7 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
               function send(type, payload, stack) {
                 try {
                   window.parent.postMessage({
-                    source: 'dolor3v-preview',
+                    source: 'traveler-preview',
                     type: type,
                     payload: payload,
                     stack: stack
@@ -303,7 +295,25 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
                 send('info', args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '));
               };
 
+              const isResizeObserverError = function(msg) {
+                if (!msg) return false;
+                const str = String(msg);
+                return str.includes('ResizeObserver loop completed with undelivered notifications') ||
+                       str.includes('ResizeObserver loop limit exceeded') ||
+                       str.includes('ResizeObserver');
+              };
+
+              window.addEventListener('error', function(e) {
+                if (isResizeObserverError(e.message) || isResizeObserverError(e.error?.message)) {
+                  e.stopImmediatePropagation();
+                  e.preventDefault();
+                }
+              }, true);
+
               window.onerror = function(msg, url, line, col, error) {
+                if (isResizeObserverError(msg) || (error && isResizeObserverError(error.message))) {
+                  return true;
+                }
                 const overlay = document.getElementById('error-overlay');
                 const errMsg = document.getElementById('error-message');
                 const errStack = document.getElementById('error-stack');
@@ -319,6 +329,11 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
               };
 
               window.addEventListener('unhandledrejection', function(event) {
+                if (isResizeObserverError(event.reason?.message) || isResizeObserverError(String(event.reason))) {
+                  event.stopImmediatePropagation();
+                  event.preventDefault();
+                  return;
+                }
                 send('error', 'Unhandled Promise Rejection: ' + (event.reason?.message || event.reason));
               });
             })();
@@ -326,12 +341,48 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
 
           <!-- Module Execution Loader -->
           <script type="module">
-            import React from 'react';
-            import { createRoot } from 'react-dom/client';
-            import * as LucideIcons from 'lucide-react';
+            import * as ReactModule from 'https://esm.sh/react@18.3.1?dev';
+            import * as ReactDOMModule from 'https://esm.sh/react-dom@18.3.1?dev';
+            import * as ReactDOMClientModule from 'https://esm.sh/react-dom@18.3.1/client?dev';
+            import * as LucideIconsModule from 'https://esm.sh/lucide-react@0.475.0';
+            import confettiModule from 'https://esm.sh/canvas-confetti@1.9.4';
+            import { clsx as clsxModule } from 'https://esm.sh/clsx@2.1.1';
+            import { twMerge as twMergeModule } from 'https://esm.sh/tailwind-merge@2.6.0';
 
+            const React = ReactModule.default || ReactModule;
+            Object.assign(React, ReactModule);
             window.React = React;
-            window.LucideIcons = LucideIcons;
+            window.ReactDOM = ReactDOMModule.default || ReactDOMModule;
+            window.ReactDOMClient = ReactDOMClientModule;
+            window.confetti = confettiModule;
+            window.clsx = clsxModule;
+            window.tailwindMerge = { twMerge: twMergeModule };
+
+            // Safe Lucide icon proxy to prevent missing icon crashes
+            const rawLucide = LucideIconsModule.default || LucideIconsModule;
+            window.LucideIcons = new Proxy(rawLucide, {
+              get(target, prop) {
+                if (prop in target) return target[prop];
+                if (typeof prop === 'string' && prop.length > 0 && prop[0] === prop[0].toUpperCase()) {
+                  return function FallbackLucideIcon(props) {
+                    return window.React.createElement('svg', {
+                      xmlns: 'http://www.w3.org/2000/svg',
+                      width: props?.size || props?.width || 20,
+                      height: props?.size || props?.height || 20,
+                      viewBox: '0 0 24 24',
+                      fill: 'none',
+                      stroke: 'currentColor',
+                      strokeWidth: props?.strokeWidth || 2,
+                      strokeLinecap: 'round',
+                      strokeLinejoin: 'round',
+                      className: props?.className,
+                      style: props?.style
+                    }, window.React.createElement('circle', { cx: '12', cy: '12', r: '9' }), window.React.createElement('path', { d: 'm9 12 2 2 4-4' }));
+                  };
+                }
+                return target[prop];
+              }
+            });
 
             try {
               ${virtualBundleCode}
@@ -343,14 +394,14 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
 
               if (Component && typeof Component === 'function') {
                 const rootContainer = document.getElementById('root');
-                const root = createRoot(rootContainer);
-                root.render(React.createElement(Component));
-                console.log('✨ [Sandbox] App mounted successfully.');
+                const root = (window.ReactDOMClient.createRoot || window.ReactDOM.createRoot)(rootContainer);
+                root.render(window.React.createElement(Component));
+                console.log('✨ [TRAVELER_DEV Sandbox] App mounted successfully.');
               } else {
-                console.warn('⚠️ [Sandbox] Entry module did not export a valid React Component.');
+                console.warn('⚠️ [TRAVELER_DEV Sandbox] Entry module did not export a valid React Component.');
               }
             } catch (runtimeErr) {
-              console.error('❌ [Sandbox Runtime Error]:', runtimeErr);
+              console.error('❌ [TRAVELER_DEV Sandbox Runtime Error]:', runtimeErr);
               const overlay = document.getElementById('error-overlay');
               const errMsg = document.getElementById('error-message');
               const errStack = document.getElementById('error-stack');

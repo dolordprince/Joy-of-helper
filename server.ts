@@ -35,7 +35,7 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
     version: '1.0.0',
-    name: 'Traveler_',
+    name: 'TRAVELER_DEV',
     geminiConfigured: !!process.env.GEMINI_API_KEY,
     timestamp: new Date().toISOString(),
   });
@@ -53,7 +53,7 @@ app.post('/api/gemini/chat', async (req, res) => {
       .map((f: { name: string; content: string }) => `--- FILE: ${f.name} ---\n${f.content}\n--- END FILE ---`)
       .join('\n\n');
 
-    const systemInstruction = `You are the lead AI Engineer and Senior Architect in Traveler_.
+    const systemInstruction = `You are the lead AI Engineer and Senior Architect in TRAVELER_DEV.
 You help the user write, debug, refactor, optimize, and generate pristine, production-ready code for their sandbox project.
 
 Active file being edited: ${activeFileName || 'None'}
@@ -129,7 +129,7 @@ app.post('/api/deploy/cloudflare', handleCloudflareDeploy);
 // Server-side ZIP Generator & Downloader endpoint
 app.post('/api/export-zip', async (req, res) => {
   try {
-    const { files, projectName = 'traveler-project' } = req.body;
+    const { files, projectName = 'traveler-dev-project' } = req.body;
     if (!files || !Array.isArray(files)) {
       return res.status(400).json({ error: 'Files array is required' });
     }
@@ -174,7 +174,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`[Traveler_ Studio] Server running on http://0.0.0.0:${PORT}`);
+    console.log(`[TRAVELER_DEV Studio] Server running on http://0.0.0.0:${PORT}`);
   });
 }
 

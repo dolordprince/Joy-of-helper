@@ -36,7 +36,7 @@ export const AIChatPanel: React.FC<AIChatPanelProps> = ({
     {
       id: 'welcome',
       role: 'assistant',
-      content: `👋 Hello! I am your **Traveler_ AI Engineer**, powered by Gemini 3.7. 
+      content: `👋 Hello! I am your **TRAVELER_DEV AI Engineer**, powered by Gemini 3.7. 
 I have full context of your project files and active file (\`${activeFileName}\`).
 
 What would you like to build, fix, or enhance today?`,
@@ -136,7 +136,7 @@ What would you like to build, fix, or enhance today?`,
             <Sparkles className="w-3.5 h-3.5" />
           </div>
           <div>
-            <div className="font-bold text-slate-200 text-xs">Traveler_ AI Copilot</div>
+            <div className="font-bold text-slate-200 text-xs">TRAVELER_DEV AI Copilot</div>
             <div className="text-[10px] text-cyan-400 font-mono">Gemini 3.7 Flash Engine</div>
           </div>
         </div>
@@ -174,7 +174,7 @@ What would you like to build, fix, or enhance today?`,
               <div className="flex items-center gap-1.5 text-[10px] text-slate-500 font-mono">
                 {msg.role === 'assistant' && <Bot className="w-3 h-3 text-cyan-400" />}
                 {msg.role === 'user' && <User className="w-3 h-3 text-indigo-400" />}
-                <span>{msg.role === 'user' ? 'You' : msg.role === 'assistant' ? 'Traveler_ AI' : 'System'}</span>
+                <span>{msg.role === 'user' ? 'You' : msg.role === 'assistant' ? 'TRAVELER_DEV AI' : 'System'}</span>
                 <span>• {msg.timestamp}</span>
               </div>
 

@@ -1,6 +1,6 @@
 {
-  "name": "Traveler_",
-  "short_name": "Traveler_",
+  "name": "TRAVELER_DEV",
+  "short_name": "TRAVELER_DEV",
   "description": "Production-ready Web AI IDE, Live Preview Sandbox, and Multi-Cloud Deployer",
   "start_url": "/",
   "display": "standalone",

@@ -77,7 +77,7 @@ export default function App() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold tracking-tight text-white">Traveler_ Engine</h1>
+                <h1 className="text-xl font-bold tracking-tight text-white">TRAVELER_DEV Engine</h1>
                 <span className="px-2 py-0.5 text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Sandbox
                 </span>
@@ -253,7 +253,7 @@ export default function App() {
     content: `import React from 'react';
 import { Sparkles, Terminal } from 'lucide-react';
 
-export const Header: React.FC<{ title?: string }> = ({ title = 'Traveler_ Studio Preview' }) => {
+export const Header: React.FC<{ title?: string }> = ({ title = 'TRAVELER_DEV Studio Preview' }) => {
   return (
     <header className="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
       <div className="flex items-center gap-2">
@@ -290,7 +290,7 @@ export const Header: React.FC<{ title?: string }> = ({ title = 'Traveler_ Studio
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Traveler_ Live Sandbox</title>
+    <title>TRAVELER_DEV Live Sandbox</title>
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
   <body class="bg-slate-950 text-slate-100">
@@ -303,7 +303,7 @@ export const Header: React.FC<{ title?: string }> = ({ title = 'Traveler_ Studio
     name: 'package.json',
     language: 'json',
     content: `{
-  "name": "traveler-app",
+  "name": "traveler-dev-app",
   "private": true,
   "version": "1.0.0",
   "dependencies": {
@@ -317,7 +317,7 @@ export const Header: React.FC<{ title?: string }> = ({ title = 'Traveler_ Studio
   {
     name: 'README.md',
     language: 'markdown',
-    content: `# Traveler_ Studio Sandbox Project
+    content: `# TRAVELER_DEV Studio Sandbox Project
 
 This project compiles directly in the in-browser sandbox compiler.
 You can:
