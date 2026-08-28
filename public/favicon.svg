@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0f172a"/>
+  <rect x="2" y="2" width="96" height="96" rx="20" stroke="#334155" stroke-width="2"/>
+  <!-- Code bracket left -->
+  <path d="M36 32L20 50L36 68" stroke="url(#grad1)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Code bracket right -->
+  <path d="M64 32L80 50L64 68" stroke="url(#grad2)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- AI Sparkle center -->
+  <path d="M50 26L53 43L70 46L53 49L50 66L47 49L30 46L47 43Z" fill="#38bdf8"/>
+  <circle cx="50" cy="50" r="3" fill="#ffffff" />
+</svg>

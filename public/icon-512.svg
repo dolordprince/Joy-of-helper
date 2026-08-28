@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="grad512" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <linearGradient id="sparkle512" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="110" fill="#090d16"/>
+  <rect x="12" y="12" width="488" height="488" rx="100" stroke="#1e293b" stroke-width="10"/>
+  <!-- Glowing circle background -->
+  <circle cx="256" cy="256" r="160" fill="#6366f1" opacity="0.15"/>
+  <!-- Left Bracket -->
+  <path d="M180 160L100 256L180 352" stroke="url(#grad512)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right Bracket -->
+  <path d="M332 160L412 256L332 352" stroke="url(#grad512)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Star / Sparkle in center -->
+  <path d="M256 140L270 220L350 236L270 252L256 332L242 252L162 236L242 220Z" fill="url(#sparkle512)"/>
+  <circle cx="256" cy="236" r="14" fill="#ffffff"/>
+</svg>

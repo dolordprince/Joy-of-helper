@@ -1,0 +1,6 @@
+{
+  "name": "Traveler_",
+  "description": "Professional Web IDE, Live Preview Sandbox, Interactive Notebook, Multi-Cloud Deployer, and AI Coding Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
